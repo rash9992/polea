@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24131d">
+<title>Pentru cea mai scumpă iubită</title>
+<style>
+:root{--rose:#b96882;--wine:#612d42;--ink:#71384e}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{font-family:Georgia,serif;background:#21131b;color:var(--ink)}
+button{font:inherit}
+.screen{position:fixed;inset:0;width:100%;height:100%;height:100dvh;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s ease,visibility 0s linear .65s}
+.screen.active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s ease,visibility 0s}
+.intro-screen{display:grid;place-items:center;padding:22px 18px;background-color:#f8e6eb;background-image:linear-gradient(90deg,#ffffff83 50%,transparent 50%),linear-gradient(#ffffff83 50%,transparent 50%),radial-gradient(ellipse at 50% 38%,#fffafc 0,#f9e8ed 66%,#e9c2cf 100%);background-size:36px 36px,36px 36px,100% 100%;background-position:0 0,0 0,center}
+.intro-screen:before,.intro-screen:after{content:"";position:absolute;pointer-events:none;border-radius:50%;border:1px solid #fff9}
+.intro-screen:before{width:72vmax;height:72vmax;left:-49vmax;bottom:-49vmax;box-shadow:0 0 0 26px #fff2,0 0 0 54px #fff2}
+.intro-screen:after{width:68vmax;height:68vmax;right:-49vmax;top:-49vmax;box-shadow:0 0 0 28px #fff2,0 0 0 56px #fff2}
+.intro-card{position:relative;z-index:1;width:min(540px,100%);text-align:center;padding:clamp(22px,5vh,44px) 16px}
+h1{margin:0 0 10px;color:#a64d6d;font-size:clamp(1.65rem,6.8vw,2.65rem);line-height:1.16;font-weight:normal;text-wrap:balance}
+.title-heart{display:inline-block;margin-left:.08em;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:.88em;vertical-align:-.06em;animation:heartFloat 3.2s ease-in-out infinite;will-change:transform}
+@keyframes heartFloat{0%,100%{transform:translateY(0) rotate(-4deg) scale(1)}50%{transform:translateY(-4px) rotate(4deg) scale(1.08)}}
+.intro-copy{margin:0;color:#865064;font-size:clamp(1rem,3.5vw,1.12rem);line-height:1.6}
+
+ .envelope-wrap{perspective:1900px;perspective-origin:50% 42%;width:min(410px,88vw);margin:clamp(28px,6vh,48px) auto 26px;animation:envelopeFloat 5.5s ease-in-out infinite;transform:translateZ(0)}
+@keyframes envelopeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.envelope{position:relative;width:100%;height:clamp(210px,57vw,255px);isolation:isolate;transform-style:preserve-3d;transform:translateZ(0) rotateX(7deg) rotateY(-7deg) rotateZ(-.4deg);transition:transform .9s cubic-bezier(.2,.7,.2,1);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline:none;will-change:transform}
+.envelope:hover{transform:rotateX(3deg) rotateY(-2deg) rotateZ(0deg) translateY(-3px)}
+.envelope:focus-visible{outline:3px solid #a64d6d;outline-offset:10px;border-radius:12px}
+/* Grosimea plicului, vizibilă pe muchii */
+.envelope:before{content:"";position:absolute;inset:2px 1px -7px;border-radius:8px 8px 13px 13px;background:linear-gradient(115deg,#a85873,#8f4560 60%,#71364d);transform:translateZ(-10px);box-shadow:0 15px 20px #55263d35}
+.envelope-body{position:absolute;inset:0;border-radius:8px 8px 12px 12px;background:linear-gradient(145deg,#fff0f3 0%,#f1cbd5 18%,#e3a9ba 48%,#c77d96 78%,#a95875 100%);box-shadow:inset 0 2px 4px #fff,inset 0 -16px 25px #74324d35,0 8px 14px #6e344a35;transform:translateZ(-3px)}
+.envelope-body:before{content:"";position:absolute;inset:7px;border:1px solid #fff9;border-radius:4px 4px 9px 9px;box-shadow:inset 0 0 18px #fff4,inset 0 1px 2px #fff}
+.envelope-body:after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.19;background:repeating-linear-gradient(115deg,transparent 0 5px,#fff9 5.5px,transparent 6px),linear-gradient(130deg,#fff5,transparent 45%,#6c29451a)}
+.letter{position:absolute;z-index:2;left:7%;top:7%;width:86%;height:88%;padding:18px 12px 28px;display:flex;align-items:center;justify-content:center;text-align:center;color:#865064;font-size:clamp(1rem,3.8vw,1.15rem);font-weight:600;letter-spacing:.01em;line-height:1.6;background:linear-gradient(135deg,#fff 0%,#fffdfb 38%,#f5e8eb 72%,#ead4dc 100%);border:1px solid #fff; border-radius:2px;box-shadow:0 18px 28px #60304738,inset 0 0 0 1px #e8d1d8,inset 0 12px 18px #fff8;transform:translate3d(0,5px,1px) rotateX(8deg) rotateZ(-.4deg);transform-origin:50% 100%;will-change:transform;transition:transform 1.95s cubic-bezier(.16,.78,.18,1) .45s}
+.letter:before{content:"";position:absolute;inset:9px;border:1px solid #d9b9c2;opacity:.78;pointer-events:none;box-shadow:inset 0 0 12px #d9b9c21c}
+.letter:after{content:"";position:absolute;left:14px;right:14px;bottom:20px;height:1px;background:linear-gradient(90deg,transparent,#d9b9c2,transparent);opacity:.7}
+.pocket{position:absolute;z-index:3;inset:0;border-radius:8px 8px 12px 12px;overflow:hidden;pointer-events:none;transform:translateZ(7px)}
+.pocket:before,.pocket:after{content:"";position:absolute;inset:0}
+.pocket:before{background:linear-gradient(145deg,#fce8ed 0%,#e8b3c2 48%,#c77d97 100%);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%)}
+.pocket:after{background:linear-gradient(34deg,#ae607c 0%,#d995aa 29%,#f0c5d0 52%,#d48ba2 77%,#b86882 100%);clip-path:polygon(0 100%,0 0,50% 57%,100% 0,100% 100%,50% 70%)}
+.flap{position:absolute;z-index:5;left:0;top:0;width:100%;height:61%;transform-origin:50% 0;transform-style:preserve-3d;transform:translateZ(11px) rotateX(0deg);transition:transform 1.8s cubic-bezier(.2,.78,.16,1),z-index 0s 0.9s;backface-visibility:hidden;will-change:transform}
+.flap:before,.flap:after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 100%);backface-visibility:hidden;border-radius:5px}
+.flap:before{background:linear-gradient(155deg,#fff5f7 0%,#f0c3cf 45%,#d58da4 100%);box-shadow:inset 0 2px 5px #fff,inset 0 -8px 14px #9c4e6b28}
+.flap:after{background:linear-gradient(155deg,#b96882 0%,#e7b1c0 62%,#f3cbd5 100%);transform:rotateX(180deg);box-shadow:inset 0 0 16px #7a36501c}
+.seal{position:absolute;z-index:6;left:50%;top:48%;width:57px;height:57px;transform:translate3d(-50%,-50%,16px);border-radius:50%;display:grid;place-items:center;color:#fff4f5;font-size:21px;background:radial-gradient(circle at 30% 23%,#f0c0cc 0%,#cf819a 24%,#a34e6d 55%,#6e2b46 88%);border:2px solid #f4ced8;box-shadow:0 7px 13px #57253b75,inset 0 3px 5px #fff9,inset 0 -6px 9px #59233d80;transition:opacity .55s ease,transform .8s cubic-bezier(.2,.7,.2,1);will-change:transform,opacity}
+.envelope.opened{cursor:default;transform:rotateX(2deg) rotateY(0deg) rotateZ(0deg)}
+.envelope.opened .flap{transform:rotateX(180deg) translateZ(11px);z-index:1}
+.envelope.opened .letter{z-index:4;transform:translate3d(0,-92%,42px) rotateX(0deg) rotateZ(0deg) scale(1.025)}
+.envelope.opened .seal{opacity:0;transform:translate(-50%,-50%) translateZ(16px) scale(.35) rotateY(130deg);animation:none}
+.envelope.opened .pocket:after{filter:none}
+.open-button{min-height:48px;padding:13px 27px;border:1px solid #fff9;border-radius:999px;background:linear-gradient(135deg,#b96882,#9e4b69);color:#fff;box-shadow:0 8px 20px #9b4a6838;cursor:pointer;touch-action:manipulation;transition:transform .2s,box-shadow .2s}
+.open-button:hover{transform:translateY(-2px);box-shadow:0 11px 24px #9b4a6850}
+.open-button:disabled{opacity:.7;cursor:default}
+.open-button.continue-button{margin-top:12px;background:linear-gradient(135deg,#7c3b55,#54243a);animation:buttonReveal .7s ease both}
+@keyframes buttonReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.open-hint{min-height:24px;margin:10px 0 0;color:#865064;font-size:.92rem;line-height:1.5}
+.open-button{min-height:48px;padding:13px 27px;border:1px solid #fff9;border-radius:999px;background:linear-gradient(135deg,#b96882,#9e4b69);color:#fff;box-shadow:0 8px 20px #9b4a6838;cursor:pointer;touch-action:manipulation}
+.open-button:disabled{opacity:.7;cursor:default}
+.surprise-screen{background:#160d12;overflow:hidden}
+.surprise-screen video{position:absolute;inset:0;width:100%;height:100%;height:100dvh;object-fit:cover;object-position:center;background:#160d12}
+.surprise-screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#160d1228,transparent 25%,transparent 75%,#160d1240)}
+.audio-toggle,.back-button{position:absolute;z-index:3;top:max(16px,env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid #ffffff80;background:#21131b70;color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);cursor:pointer}
+.back-button{left:16px;font-size:23px}.audio-toggle{right:16px;font-size:18px}
+.media-status{position:absolute;z-index:4;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:9px 14px;border-radius:999px;background:#21131bd9;color:#fff;font:13px/1.4 Arial,sans-serif;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+.media-status.visible{opacity:1}
+@media(max-height:650px){.intro-card{padding:9px}.envelope-wrap{margin:14px auto}.envelope{height:165px}.letter{font-size:1rem}.seal{width:49px;height:49px}}
+@media(hover:none){.envelope:hover{transform:rotateX(7deg) rotateY(-7deg) rotateZ(-.4deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+.letter-scene{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:clamp(12px,3vw,28px);overflow:hidden;background-color:#fff4f2;background-image:repeating-linear-gradient(0deg,transparent 0 31px,#eecfd5 32px,#fff8 33px),linear-gradient(90deg,#fffaf7,#f8e7e9 50%,#fffaf7);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .65s ease,visibility 0s linear .65s}
+.letter-scene.visible{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .65s ease,visibility 0s}
+.letter-scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,#fff7 0%,#f8dce680 72%,#e9b7c888 100%);pointer-events:none}
+.flower-deco{position:absolute;z-index:1;pointer-events:none;user-select:none;filter:drop-shadow(0 7px 7px #9d52602b);animation:flowerDrift 6s ease-in-out infinite;line-height:1.1;white-space:nowrap}
+.flower-deco.f1{left:2%;top:3%;font-size:clamp(28px,5vw,54px)}
+.flower-deco.f2{right:3%;top:5%;font-size:clamp(30px,5.5vw,58px);animation-delay:-2s}
+.flower-deco.f3{left:1%;bottom:6%;font-size:clamp(30px,5.5vw,58px);animation-delay:-3.5s}
+.flower-deco.f4{right:2%;bottom:5%;font-size:clamp(32px,6vw,62px);animation-delay:-1s}
+.flower-deco.f5{left:3%;top:36%;font-size:clamp(20px,3.5vw,38px);animation-delay:-2.5s}
+.flower-deco.f6{right:3%;top:42%;font-size:clamp(20px,3.5vw,38px);animation-delay:-4s}
+.flower-deco.f7{left:17%;top:2%;font-size:clamp(18px,3vw,31px);animation-delay:-1.7s}
+.flower-deco.f8{right:18%;bottom:2%;font-size:clamp(20px,3vw,32px);animation-delay:-3s}
+.flower-deco.f9{left:5%;top:70%;font-size:clamp(22px,3.4vw,36px);animation-delay:-2s}
+.flower-deco.f10{right:5%;top:72%;font-size:clamp(22px,3.4vw,36px);animation-delay:-4s}
+.flower-deco.f11{left:42%;top:2%;font-size:clamp(18px,2.6vw,28px);animation-delay:-2.8s}
+.flower-deco.f12{right:40%;bottom:1%;font-size:clamp(18px,2.6vw,28px);animation-delay:-1.2s}
+@keyframes flowerDrift{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+/* Florile izbucnesc din plic în momentul deschiderii */
+.flower-burst{position:fixed;inset:0;z-index:40;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0}
+.flower-burst.bloom{visibility:visible;opacity:1}
+.bloom-flower{position:absolute;left:50%;top:50%;font-size:clamp(24px,4.2vw,46px);line-height:1;opacity:0;filter:drop-shadow(0 5px 7px #a44a6738);will-change:transform,opacity}
+.flower-burst.bloom .bloom-flower{animation:flowerScatter 1.75s cubic-bezier(.13,.72,.18,1) var(--delay) both}
+@keyframes flowerScatter{0%{opacity:0;transform:translate(-50%,-50%) scale(.22) rotate(0deg)}14%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot))}}
+@media(max-width:560px){.letter-scene{padding:10px}.letter-sheet{max-height:88dvh}.letter-scroll{padding:28px 25px 18px}.flower-deco.f5,.flower-deco.f6,.flower-deco.f7,.flower-deco.f8,.flower-deco.f9,.flower-deco.f10,.flower-deco.f11,.flower-deco.f12{display:none}.letter-body{line-height:1.7}}
+.letter-sheet{position:relative;z-index:2;width:min(690px,88vw);max-height:min(86dvh,920px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #fff;background:repeating-linear-gradient(0deg,#fffdf9 0 30px,#eadbe0 31px,#fffdf9 32px);border-radius:8px 8px 16px 16px;box-shadow:0 28px 80px #75374c40,0 5px 18px #75374c25,inset 0 0 0 5px #fff9;transform:translateY(25px) scale(.97);transition:transform .75s cubic-bezier(.18,.78,.18,1)}
+.letter-scene.visible .letter-sheet{transform:translateY(0) scale(1)}
+.letter-sheet:before{content:"";position:absolute;inset:12px;border:1px solid #e9c8d1;pointer-events:none;border-radius:3px}
+.letter-scroll{position:relative;overflow-y:auto;overscroll-behavior:contain;padding:clamp(28px,5vw,48px) clamp(24px,6vw,58px) 24px;scrollbar-color:#d79aaa transparent;scrollbar-width:thin}
+
+.letter-heading{margin:0 0 24px;text-align:center;color:#a34f6d;font:normal clamp(1.5rem,4vw,2rem)/1.25 Georgia,serif}
+.letter-body{color:#795064;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:clamp(1rem,2.35vw,1.18rem);font-weight:400;line-height:1.8;text-align:left}
+.letter-body p{margin:0 0 1.1em}
+
+.letter-actions{position:relative;z-index:2;display:flex;justify-content:center;padding:0 20px 22px}
+.letter-actions .open-button{min-width:min(260px,85%)}
+@media(max-width:560px){.letter-scene{padding:10px}.letter-sheet{max-height:88dvh}.letter-scroll{padding:28px 25px 18px}.flower-deco.f5,.flower-deco.f6{display:none}.letter-body{line-height:1.7}}
+
+</style>
+</head>
+<body>
+<main>
+  <section class="screen intro-screen active" id="introScreen" aria-label="Plic pentru cea mai scumpă iubită">
+    <div class="intro-card">
+      <h1>Pentru cea mai scumpă iubită <span class="title-heart" role="img" aria-label="inimă roșie">❤️</span></h1>
+      <p class="intro-copy">Am pregătit ceva pentru tine.</p>
+      <div class="envelope-wrap">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Deschide plicul">
+          <div class="envelope-body"></div>
+          <div class="letter">Pentru tine, dragostea mea.</div>
+          <div class="pocket"></div>
+          <div class="flap"></div>
+          <div class="seal" aria-hidden="true">♥</div>
+        </div>
+      </div>
+      <button class="open-button" id="openButton" type="button">Deschide plicul</button>
+      <p class="open-hint" id="openHint" aria-live="polite">Apasă pe plic pentru a deschide scrisoarea.</p>
+      <button class="open-button continue-button" id="continueButton" type="button" hidden>Deschide surpriza</button>
+    </div>
+  </section>
+
+
+
+  <div class="flower-burst" id="flowerBurst" aria-hidden="true">
+    <span class="bloom-flower" style="--dx:-42vw;--dy:-35vh;--rot:-95deg;--delay:0ms">🌸</span>
+    <span class="bloom-flower" style="--dx:38vw;--dy:-39vh;--rot:80deg;--delay:35ms">🌷</span>
+    <span class="bloom-flower" style="--dx:-44vw;--dy:28vh;--rot:115deg;--delay:70ms">🌼</span>
+    <span class="bloom-flower" style="--dx:44vw;--dy:30vh;--rot:-75deg;--delay:20ms">🌺</span>
+    <span class="bloom-flower" style="--dx:-27vw;--dy:-44vh;--rot:60deg;--delay:100ms">💮</span>
+    <span class="bloom-flower" style="--dx:25vw;--dy:-45vh;--rot:-60deg;--delay:55ms">🌹</span>
+    <span class="bloom-flower" style="--dx:-15vw;--dy:43vh;--rot:90deg;--delay:125ms">🌻</span>
+    <span class="bloom-flower" style="--dx:16vw;--dy:44vh;--rot:-110deg;--delay:90ms">🪷</span>
+    <span class="bloom-flower" style="--dx:-48vw;--dy:-7vh;--rot:120deg;--delay:145ms">🌸</span>
+    <span class="bloom-flower" style="--dx:47vw;--dy:-8vh;--rot:-120deg;--delay:115ms">🌷</span>
+    <span class="bloom-flower" style="--dx:-34vw;--dy:8vh;--rot:70deg;--delay:180ms">🌼</span>
+    <span class="bloom-flower" style="--dx:34vw;--dy:10vh;--rot:-70deg;--delay:160ms">🌺</span>
+    <span class="bloom-flower" style="--dx:-8vw;--dy:-45vh;--rot:100deg;--delay:200ms">💐</span>
+    <span class="bloom-flower" style="--dx:8vw;--dy:45vh;--rot:-100deg;--delay:210ms">🌸</span>
+    <span class="bloom-flower" style="--dx:-22vw;--dy:-22vh;--rot:140deg;--delay:80ms">🌷</span>
+    <span class="bloom-flower" style="--dx:23vw;--dy:24vh;--rot:-140deg;--delay:130ms">🌼</span>
+    <span class="bloom-flower" style="--dx:-40vw;--dy:42vh;--rot:65deg;--delay:220ms">🌺</span>
+    <span class="bloom-flower" style="--dx:40vw;--dy:-42vh;--rot:-65deg;--delay:240ms">🌹</span>
+    <span class="bloom-flower" style="--dx:-5vw;--dy:-30vh;--rot:85deg;--delay:260ms">🌻</span>
+    <span class="bloom-flower" style="--dx:5vw;--dy:30vh;--rot:-85deg;--delay:275ms">🪷</span>
+    <span class="bloom-flower" style="--dx:-31vw;--dy:36vh;--rot:115deg;--delay:300ms">🌸</span>
+    <span class="bloom-flower" style="--dx:31vw;--dy:-35vh;--rot:-115deg;--delay:290ms">🌷</span>
+    <span class="bloom-flower" style="--dx:-17vw;--dy:18vh;--rot:95deg;--delay:320ms">💮</span>
+    <span class="bloom-flower" style="--dx:18vw;--dy:-17vh;--rot:-95deg;--delay:340ms">🌺</span>
+  </div>
+
+  <section class="letter-scene" id="letterScene" aria-label="Scrisoare pentru iubita mea" aria-hidden="true">
+    <span class="flower-deco f1" aria-hidden="true">🌷🌸</span>
+    <span class="flower-deco f2" aria-hidden="true">🌼🌸</span>
+    <span class="flower-deco f3" aria-hidden="true">🌺🌷</span>
+    <span class="flower-deco f4" aria-hidden="true">🌸🌼</span>
+    <span class="flower-deco f5" aria-hidden="true">✿🌷</span>
+    <span class="flower-deco f6" aria-hidden="true">❀🌸</span>
+    <span class="flower-deco f7" aria-hidden="true">🌼</span>
+    <span class="flower-deco f8" aria-hidden="true">🌷</span>
+    <span class="flower-deco f9" aria-hidden="true">🌸🌺</span>
+    <span class="flower-deco f10" aria-hidden="true">🌺🌸</span>
+    <span class="flower-deco f11" aria-hidden="true">✿</span>
+    <span class="flower-deco f12" aria-hidden="true">❀</span>
+    <article class="letter-sheet">
+      <div class="letter-scroll">
+        
+        <h2 class="letter-heading">Iubita mea</h2>
+        <div class="letter-body">
+          <p>Vreau să știi cât de mult însemni tu pentru mine și cât de mult te iubesc.</p>
+          <p>Vreau doar să-ți spun cât de mult mă bucur că te am în viața mea. Poate nu reușesc mereu să-ți arăt sau să-ți spun asta, dar de când ai apărut în viața mea, sunt cel mai fericiiiiitttt și sper că asta e și reciproc haha))</p>
+          <p>Puiule, nu ai idee cât de mult îmi place felul tău de a fi, zâmbetul tău dulce și ochișorii ăia, doaaamneeee, îi ador, ești o dulceață de fată, iubi meeeuu.</p>
+          <p>Pur și simplu ești tot ce iubesc, puiule. Nu știu unde va ajunge relația asta, dar eu sper din tot sufletul că vom fi împreună mereu, iubito! &lt;3</p>
+        </div>
+      </div>
+      <div class="letter-actions"><button class="open-button" id="letterContinueButton" type="button">Deschide surpriza</button></div>
+    </article>
+  </section>
+
+  <section class="screen surprise-screen" id="surpriseScreen" aria-label="Surpriza pentru cea mai scumpă iubită" aria-hidden="true">
+    <!-- Aceste fișiere sunt în același folder GitHub ca index.html -->
+    <video id="bouquet" playsinline webkit-playsinline loop muted preload="auto">
+      <source src="lily_bouquet.mp4" type="video/mp4">
+    </video>
+    <button class="back-button" id="backButton" type="button" aria-label="Înapoi">‹</button>
+    <button class="audio-toggle" id="audioToggle" type="button" aria-label="Pornește muzica" aria-pressed="false">♫</button>
+    <audio id="music" loop preload="auto">
+      <source src="muzica_polea_curata.mp3" type="audio/mpeg">
+    </audio>
+    <p class="media-status" id="mediaStatus" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<script>
+(() => {
+  const intro = document.getElementById('introScreen');
+  const surprise = document.getElementById('surpriseScreen');
+  const envelope = document.getElementById('envelope');
+  const openButton = document.getElementById('openButton');
+  const continueButton = document.getElementById('continueButton');
+  const letterScene = document.getElementById('letterScene');
+  const flowerBurst = document.getElementById('flowerBurst');
+  const letterContinueButton = document.getElementById('letterContinueButton');
+  const openHint = document.getElementById('openHint');
+  const backButton = document.getElementById('backButton');
+  const video = document.getElementById('bouquet');
+  const music = document.getElementById('music');
+  const audioToggle = document.getElementById('audioToggle');
+  const status = document.getElementById('mediaStatus');
+  let envelopeOpened = false;
+  let changingScreen = false;
+
+  const showStatus = message => {
+    status.textContent = message;
+    status.classList.toggle('visible', Boolean(message));
+  };
+
+  function openEnvelope() {
+    if (envelopeOpened || changingScreen) return;
+    envelopeOpened = true;
+    envelope.classList.add('opened');
+    envelope.setAttribute('aria-label', 'Scrisoare deschisă');
+    openButton.hidden = true;
+    openHint.hidden = true;
+    flowerBurst.classList.add('bloom');
+    window.setTimeout(() => {
+      letterScene.classList.add('visible');
+      letterScene.setAttribute('aria-hidden', 'false');
+    }, 1750);
+    window.setTimeout(() => {
+      flowerBurst.classList.remove('bloom');
+    }, 2450);
+  }
+
+  async function openSurprise() {
+    if (!envelopeOpened || changingScreen) return;
+    changingScreen = true;
+    continueButton.disabled = true;
+    letterContinueButton.disabled = true;
+    letterScene.classList.remove('visible');
+    letterScene.setAttribute('aria-hidden', 'true');
+    flowerBurst.classList.remove('bloom');
+    intro.classList.remove('active');
+    surprise.classList.add('active');
+    surprise.setAttribute('aria-hidden', 'false');
+    intro.setAttribute('aria-hidden', 'true');
+
+    // Începem redarea numai după apăsarea explicită a butonului.
+    video.play().then(() => {
+      showStatus('');
+    }).catch(() => {
+      showStatus('Videoclipul nu pornește. Verifică dacă lily_bouquet.mp4 este în repository.');
+    });
+
+    music.play().then(() => {
+      audioToggle.setAttribute('aria-pressed', 'true');
+      audioToggle.setAttribute('aria-label', 'Oprește muzica');
+    }).catch(() => {
+      audioToggle.setAttribute('aria-pressed', 'false');
+      showStatus('Apasă butonul ♫ pentru a porni muzica.');
+    });
+  }
+
+  openButton.addEventListener('click', openEnvelope);
+  envelope.addEventListener('click', openEnvelope);
+  envelope.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openEnvelope();
+    }
+  });
+  continueButton.addEventListener('click', openSurprise);
+  letterContinueButton.addEventListener('click', openSurprise);
+
+  audioToggle.addEventListener('click', async () => {
+    if (music.paused) {
+      try {
+        await music.play();
+        audioToggle.setAttribute('aria-pressed', 'true');
+        audioToggle.setAttribute('aria-label', 'Oprește muzica');
+        showStatus('');
+      } catch {
+        showStatus('Muzica nu poate fi încărcată. Verifică fișierul muzica_polea_curata.mp3.');
+      }
+    } else {
+      music.pause();
+      audioToggle.setAttribute('aria-pressed', 'false');
+      audioToggle.setAttribute('aria-label', 'Pornește muzica');
+    }
+  });
+
+  video.addEventListener('error', () => showStatus('Nu s-a putut încărca lily_bouquet.mp4. Verifică numele fișierului din GitHub.'));
+  music.addEventListener('error', () => showStatus('Nu s-a putut încărca muzica_polea_curata.mp3. Verifică numele fișierului din GitHub.'));
+
+  backButton.addEventListener('click', () => {
+    video.pause();
+    music.pause();
+    try { video.currentTime = 0; music.currentTime = 0; } catch {}
+    surprise.classList.remove('active');
+    surprise.setAttribute('aria-hidden', 'true');
+    intro.classList.add('active');
+    intro.setAttribute('aria-hidden', 'false');
+    envelope.classList.remove('opened');
+    letterScene.classList.remove('visible');
+    letterScene.setAttribute('aria-hidden', 'true');
+    flowerBurst.classList.remove('bloom');
+    envelopeOpened = false;
+    changingScreen = false;
+    openButton.hidden = false;
+    continueButton.hidden = true;
+    continueButton.disabled = false;
+    letterContinueButton.disabled = false;
+    openHint.hidden = false;
+    openHint.textContent = 'Apasă pe plic pentru a deschide scrisoarea.';
+    showStatus('');
+  });
+})();
+</script>
+</body>
+</html>
