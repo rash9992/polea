@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polea, iubirea mea ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:25px 15px;display:grid;place-items:center;background:linear-gradient(145deg,#fff7fb,#f5c5d9);color:#79314f;font-family:Georgia,serif;text-align:center}.card{width:min(650px,100%);padding:30px 22px;background:#ffffffd9;border-radius:26px;box-shadow:0 15px 45px #853c5b30}h1{color:#bd4778;font-size:clamp(2rem,7vw,3rem);margin:0 0 10px}.intro,.message{line-height:1.7}.envelope{position:relative;width:min(290px,85%);height:170px;margin:35px auto 25px;background:#f2a7c3;border-radius:8px;box-shadow:0 10px 25px #79314f30}.envelope:after{content:"";position:absolute;inset:0;background:#f8c6d9;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}.flap{position:absolute;z-index:2;inset:0 0 auto;height:100px;background:#e98db1;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}.letter{position:absolute;z-index:1;left:8%;top:12px;width:84%;height:125px;padding:20px 8px;background:#fffafd;border-radius:6px;transition:transform .8s}.seal{position:absolute;z-index:3;top:75px;left:calc(50% - 18px);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#bd4778;color:white}.opened .flap{transform:rotateX(180deg)}.opened .letter{transform:translateY(-95px)}.opened .seal{opacity:0}button{border:0;border-radius:30px;padding:14px 24px;background:#c4487b;color:white;font-size:1rem;font-weight:bold;cursor:pointer}.content{display:none;margin-top:28px}.content.show{display:block;animation:fade .8s}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}video{display:block;width:min(360px,100%);max-height:620px;object-fit:contain;margin:15px auto;border-radius:16px;box-shadow:0 8px 25px #79314f25}.message{font-size:1.12rem}footer{margin-top:25px;opacity:.7;font-size:.9rem}
+</style></head>
+<body><main class="card"><h1>Polea, iubirea mea ❤️</h1><p class="intro">Am pregătit ceva special pentru tine. Apasă pe buton ca să deschizi surpriza. 💌</p>
+<div class="envelope" id="envelope"><div class="letter">Pentru tine, Polea…<br><strong>Cu toată dragostea mea. ❤️</strong></div><div class="flap"></div><div class="seal">♥</div></div>
+<button id="open">Deschide scrisoarea 💌</button>
+<section class="content" id="surprise"><h2>Un buchet pentru tine 🌷</h2>
+<video id="bouquet" playsinline loop controls preload="metadata"><source src="https://res.cloudinary.com/rzn29kxr/video/upload/v1797785941/polina.mp4" type="video/mp4">Browserul nu poate reda videoclipul.</video>
+<p class="message">Polea, sper ca acest mic dar să-ți aducă un zâmbet. Ești specială și meriți toate florile și toată fericirea din lume. ❤️</p>
+<audio id="music" loop preload="auto"><source src="https://res.cloudinary.com/rzn29kxr/video/upload/v1797785952/muzica_polea_curata.mp3" type="audio/mpeg"></audio><p>🎵 Muzica pornește la deschiderea surprizei. Dacă nu se aude, verifică volumul.</p></section>
+<footer>Făcut cu dragoste, doar pentru tine. ❤️</footer></main>
+<script>const b=document.getElementById('open'),e=document.getElementById('envelope'),s=document.getElementById('surprise'),m=document.getElementById('music'),v=document.getElementById('bouquet');b.addEventListener('click',async()=>{e.classList.add('opened');s.classList.add('show');b.textContent='Surpriza ta ❤️';b.disabled=true;try{await m.play()}catch(err){}try{await v.play()}catch(err){}});</script>
+</body></html>
