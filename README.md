@@ -1,2 +1,0 @@
-# polea
-iubirea mea
